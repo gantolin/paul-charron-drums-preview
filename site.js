@@ -152,3 +152,34 @@ if (/[?&]motion=1/.test(location.search)) document.documentElement.classList.add
     new IntersectionObserver(function (e) { if (e[0].isIntersecting && !userStopped) start(); else stop(); }, { threshold: 0.4 }).observe(slider);
   } else { start(); }
 })();
+
+// Gig clips on the home page: one big play button on the still, normal controls once it plays, one clip at a time.
+// Without JavaScript the browser's own controls are there from the start.
+(function () {
+  var videos = Array.prototype.slice.call(document.querySelectorAll('.clip video'));
+  videos.forEach(function (v) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'clip-play';
+    b.setAttribute('aria-label', 'Play video: ' + v.getAttribute('aria-label'));
+    b.innerHTML = '<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30"/><path d="M26 20.5v23L45 32z"/></svg>';
+    v.controls = false;
+    v.parentNode.appendChild(b);
+    b.addEventListener('click', function () {
+      b.hidden = true;
+      v.controls = true;
+      v.focus();
+      var p = v.play();
+      if (p && p.catch) p.catch(function () {});
+    });
+    v.addEventListener('play', function () {
+      videos.forEach(function (o) { if (o !== v) o.pause(); });
+    });
+    v.addEventListener('ended', function () { // back to the still, ready to play again
+      if (document.fullscreenElement) return;
+      v.controls = false;
+      v.load();
+      b.hidden = false;
+    });
+  });
+})();
