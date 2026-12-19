@@ -964,3 +964,78 @@ summary::before, summary::after { background: var(--hoop); }
   .about-photo { grid-row: auto; }
   .gigs { gap: 26px; }
 }
+
+/* ---------- Short home page (Gene, 2026-12-18: "not a big fan of the home page being one long page") ----------
+   The long sections moved to how-lessons-work, about, practice-tools and book. The home page points to them. */
+
+/* menu: the page you are on. Home is only in the phone menu; on a computer the name at the top left goes home. */
+.nav a[aria-current]:not(.btn) { color: var(--teal); }
+@media (min-width: 1141px) {
+  .nav a.nav-home { display: none; }
+  .nav a[aria-current]:not(.btn) { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.5em; }
+}
+
+/* three picture cards that lead to the other pages; the whole card is the link */
+.peeks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 36px; }
+.peek { position: relative; display: flex; flex-direction: column; overflow: hidden; background: var(--card); border-radius: 12px; scroll-margin-top: 100px; }
+.peek img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+.peek > div { padding: 20px 24px 24px; }
+.peek h3 { margin-bottom: 0.35em; }
+.peek h3 a { color: var(--teal); text-decoration: none; }
+.peek h3 a::after { content: ""; position: absolute; inset: 0; border-radius: 12px; }
+.peek h3 a:focus-visible { outline: none; }
+.peek h3 a:focus-visible::after { outline: 3px solid var(--teal); outline-offset: -3px; }
+.peek p { margin: 0; color: #dfe1e5; font-size: 0.98rem; line-height: 1.55; }
+.peek:hover { box-shadow: 0 0 0 2px var(--teal); }
+
+/* booking strip at the end of a page */
+.band > .wrap { grid-template-columns: 1fr auto; align-items: center; padding-block: 44px; }
+.band h2 { margin-bottom: 0.3em; }
+.band p { margin: 0; }
+.band .btn { margin-bottom: 12px; }
+
+/* About page: the headline sits with his photo */
+.about-top { padding-top: 56px; }
+.about .about-grid > h1 { margin-bottom: 0.6em; }
+.gigs h2 { margin: 0 0 0.4em; }
+.keep { white-space: nowrap; }
+
+/* on the tools page the three cards are the page's own headings */
+.tool-card h2 { font-size: 1.4rem; margin-bottom: 0.4em; }
+
+@media (max-width: 860px) {
+  .peeks { gap: 14px; margin-top: 22px; }
+  .peek > div { padding: 14px 16px 18px; }
+  .peek h3 { font-size: 1.12rem; }
+  .peek p { font-size: 0.93rem; }
+  .band > .wrap { grid-template-columns: 1fr; gap: 18px; padding-block: 28px; }
+  .tool-card h2 { grid-column: 2; grid-row: 1; font-size: 1.15rem; margin-bottom: 0.25em; }
+  .about-top { padding-top: 34px; }
+  .about .about-grid > h1 { margin-bottom: 0; }
+
+  /* inner pages line up with the home page: same headline size, same left edge */
+  .page-head { text-align: left; }
+  .page-head h1, .about-grid > h1 { font-size: 2.05rem; }
+  .page-head h1, .page-head p { margin-inline: 0; }
+  .page-head p { font-size: 1rem; }
+
+  /* the booking page has no Book button in the bar, so Call and Text share it */
+  .mobile-bar.two { grid-template-columns: 1fr 1fr; }
+
+  /* shorter footer: links in two columns, smaller map */
+  .site-footer { padding: 36px 0 28px; }
+  .site-footer iframe { height: 190px; }
+  .footer-links { columns: 2; column-gap: 20px; line-height: 1.35; margin-top: 14px; }
+  .footer-links li { break-inside: avoid; padding: 6px 0; }
+}
+@media (max-width: 640px) {
+  /* phone cards: picture on the left, words on the right */
+  .peeks { grid-template-columns: 1fr; gap: 12px; }
+  .peek { flex-direction: row; min-height: 136px; }
+  .peek img { flex: 0 0 34%; width: 34%; height: auto; min-height: 100%; aspect-ratio: auto; }
+  .peek > div { align-self: center; padding: 14px 16px; }
+}
+@media (max-width: 360px) {
+  /* the beat maker's sliders were 4px too wide on the smallest phones */
+  .bm-bar input[type="range"] { width: 130px; }
+}

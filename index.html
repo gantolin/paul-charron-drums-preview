@@ -25,7 +25,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="img/icon-96.png" type="image/png" sizes="96x96">
 <link rel="apple-touch-icon" href="img/icon-180.png">
-<link rel="stylesheet" href="styles.css?v=52">
+<link rel="stylesheet" href="styles.css?v=56">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -57,12 +57,13 @@
 
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="#top">Paul Charron Drums</a>
+    <a class="brand" href="index.html">Paul Charron Drums</a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
     <nav class="nav" id="site-nav" aria-label="Main">
-      <a href="#lessons">Lessons</a>
-      <a href="#about">About Paul</a>
-      <a href="#tools">Tools</a>
+      <a class="nav-home" href="index.html" aria-current="page">Home</a>
+      <a href="how-lessons-work.html">Lessons</a>
+      <a href="about.html">About Paul</a>
+      <a href="practice-tools.html">Tools</a>
       <a class="su-nav" href="step-up-for-students-drum-lessons.html"><img src="img/step-up-for-students-icon.png" alt="" width="22" height="22">Step Up</a>
       <a href="contact.html">Contact</a>
       <a class="btn small login" href="student-login.html">Student login</a>
@@ -85,7 +86,7 @@
       </ul>
       <a class="hero-su" href="step-up-for-students-drum-lessons.html"><img src="img/step-up-for-students-icon.png" alt="" width="22" height="22"><span>Step Up For Students provider</span></a>
       <div class="hero-actions">
-        <a class="btn" href="#book">Book a lesson</a>
+        <a class="btn" href="book.html">Book a lesson</a>
         <a class="btn ghost" href="tel:+15613501434">Call (561) 350-1434</a>
         <a class="btn ghost" href="sms:+15613501434?&body=Hi%20Paul%2C%20I%27d%20like%20to%20book%20a%20drum%20lesson.">Text Paul</a>
       </div>
@@ -131,7 +132,7 @@
       <li><strong>When:</strong> Monday to Friday 9 AM to 8 PM, Saturday 9 AM to 1 PM. Closed Sunday.</li>
       <li><strong>Lesson length:</strong> <span class="needs">NEEDS CLIENT: how long is a lesson?</span></li>
       <li><strong>What it costs:</strong> <span class="needs">NEEDS CLIENT: Paul's price, or his choice to leave it off the site.</span></li>
-      <li><strong>How to start:</strong> call or text <a href="tel:+15613501434">(561) 350-1434</a>, or <a href="#book">send the short form</a>.</li>
+      <li><strong>How to start:</strong> call or text <a href="tel:+15613501434">(561) 350-1434</a>, or <a href="book.html">send the short form</a>.</li>
     </ul>
   </div>
 </section>
@@ -179,243 +180,50 @@
   </div>
 </section>
 
-<section id="lessons">
+<section class="peek-section">
   <div class="wrap">
-    <h2>In-person and online drum lessons</h2>
-    <div class="ways">
-      <div class="way">
-        <img src="img/gretsch-drum-kit-student-seat-1400.webp" width="896" height="1200" loading="lazy"
-             alt="View from the seat of the black and white Gretsch drum kit in the lesson room">
-        <h3>In-person lessons at the studio</h3>
-        <p>The room has two full kits, a Yamaha and a Gretsch, each with its own music stand. Teacher and student can both play.</p>
-        <p>Paul teaches technique, and he teaches how to practice. One student who stayed nearly 10 years called that part "the key to success for all musicians".</p>
-        <p>Lessons run Monday to Friday between 9 AM and 8 PM, and Saturday mornings until 1 PM.</p>
-        <p><span class="needs">NEEDS CLIENT: lesson lengths, and whether Paul also teaches in students' homes.</span></p>
-        <a class="btn small" href="#book">Book an in-person lesson</a>
+    <h2>What are drum lessons with Paul like?</h2>
+    <div class="peeks">
+      <div class="peek" id="lessons">
+        <img src="img/drum-lesson-book-and-sticks-on-the-yamaha-kit-900.webp" srcset="img/drum-lesson-book-and-sticks-on-the-yamaha-kit-480.webp 480w, img/drum-lesson-book-and-sticks-on-the-yamaha-kit-900.webp 900w"
+             sizes="(max-width: 640px) 200px, 348px" width="900" height="600" loading="lazy" style="object-position: 45% center"
+             alt="A lesson book open on the music stand over the seafoam green Yamaha kit, with a pair of sticks on the snare drum">
+        <div>
+          <h3><a href="how-lessons-work.html">How lessons with Paul work</a></h3>
+          <p>See the studio and how to get started, with answers to common questions.</p>
+        </div>
       </div>
-      <div class="way online">
-        <img src="img/yamaha-drum-kit-lesson-book-1400.webp" width="896" height="1200" loading="lazy"
-             alt="The Yamaha kit from the player's seat, with a method book open on the music stand">
-        <h3>Online drum lessons</h3>
-        <p><span class="needs">NEEDS CLIENT: Paul wants to try video lessons alongside in-person lessons. Is that a live one-on-one lesson over a video call, or recorded lessons to buy? What does a student need at home (a kit, a practice pad, a phone or laptop)?</span></p>
-        <a class="btn small ghost" href="online-drum-lessons.html">Online drum lessons</a>
+      <div class="peek" id="about">
+        <img src="img/paul-charron-smiling-behind-the-drums-900.webp" srcset="img/paul-charron-smiling-behind-the-drums-480.webp 480w, img/paul-charron-smiling-behind-the-drums-900.webp 900w"
+             sizes="(max-width: 640px) 200px, 348px" width="900" height="600" loading="lazy" style="object-position: 100% center"
+             alt="Paul Charron smiling behind his drums at a night gig">
+        <div>
+          <h3><a href="about.html">About Paul Charron</a></h3>
+          <p>Teaching drums since 2008, and still playing gigs. Watch two short clips.</p>
+        </div>
       </div>
-    </div>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <h2>How drum lessons with Paul work</h2>
-    <p><span class="needs">NEEDS CLIENT: Paul to confirm or correct these three steps in his own words.</span></p>
-    <ol class="steps">
-      <li>
-        <h3>Book a first lesson</h3>
-        <p>Call (561) 350-1434 or send the form on this page. Say who the lesson is for and what they want to play.</p>
-      </li>
-      <li>
-        <h3>Come to the studio</h3>
-        <p>You sit at one kit and Paul sits at the other. <span class="needs">NEEDS CLIENT: what happens in a first lesson?</span></p>
-      </li>
-      <li>
-        <h3>Practice between lessons</h3>
-        <p><span class="needs">NEEDS CLIENT: what does Paul send students home with (pages from a book, a play-along track, a recording)?</span></p>
-      </li>
-    </ol>
-  </div>
-</section>
-
-<section class="studio" id="studio">
-  <div class="wrap studio-grid">
-    <div>
-      <h2>The drum studio in Loxahatchee</h2>
-      <p>The lesson room has two acoustic kits facing the same way, a seafoam green Yamaha and a black and white Gretsch. Each has its own music stand. Method books and charts hang in wire racks on the wall.</p>
-      <p>With two kits, Paul can play a groove, the student plays it back, and then they play it together. Nobody gets up to trade seats. <span class="needs">NEEDS CLIENT: confirm this is how Paul uses the two kits (inferred from his photos).</span></p>
-      <p>There is a couch in the room. <span class="needs">NEEDS CLIENT: can a parent sit in on a child's lesson?</span></p>
-      <p><span class="needs">NEEDS CLIENT: is Paul fine with his street address on the website? It already shows on his Google profile.</span></p>
-    </div>
-    <div class="photo-row">
-      <img class="wide" src="img/yamaha-and-gretsch-drum-kits-lesson-studio-1100.webp"
-           srcset="img/yamaha-and-gretsch-drum-kits-lesson-studio-700.webp 700w, img/yamaha-and-gretsch-drum-kits-lesson-studio-1100.webp 1100w, img/yamaha-and-gretsch-drum-kits-lesson-studio-1536.webp 1536w"
-           sizes="(max-width: 860px) 92vw, 660px" width="1536" height="1056" loading="lazy"
-           alt="Both drum kits in Paul Charron's lesson room in Loxahatchee, the seafoam green Yamaha in front and the black and white Gretsch behind it">
-      <img src="img/drum-lesson-room-loxahatchee-800.webp" width="800" height="1066" loading="lazy"
-           alt="The lesson room, with a Gretsch kit, a couch and an arched window">
-      <img src="img/gretsch-drum-kit-by-the-studio-window-700.webp"
-           srcset="img/gretsch-drum-kit-by-the-studio-window-400.webp 400w, img/gretsch-drum-kit-by-the-studio-window-700.webp 700w, img/gretsch-drum-kit-by-the-studio-window-1080.webp 1080w"
-           sizes="(max-width: 860px) 44vw, 322px" width="1080" height="1440" loading="lazy"
-           alt="The Gretsch kit by the lesson room window, with trees and grass outside">
-    </div>
-  </div>
-</section>
-
-<section class="about" id="about">
-  <div class="wrap about-grid">
-    <h2>About Paul Charron</h2>
-    <img class="about-photo" src="img/paul-charron-singing-and-drumming-at-a-gig-800.webp"
-         srcset="img/paul-charron-singing-and-drumming-at-a-gig-550.webp 550w, img/paul-charron-singing-and-drumming-at-a-gig-800.webp 800w, img/paul-charron-singing-and-drumming-at-a-gig-1100.webp 1100w"
-         sizes="(max-width: 860px) 92vw, 480px" width="1100" height="1375" loading="lazy"
-         alt="Paul Charron singing into a microphone while he plays the drums at a gig">
-    <div class="about-text">
-      <p>Paul Charron has taught drums since 2008. He started in Boynton Beach and now teaches from his studio in Loxahatchee. His students have been as young as 2 and as old as 82.</p>
-      <p>He takes complete beginners, and experienced players who want to go further. His focus is a strong foundation and proper technique, so that students, in his words, "gain the skills and confidence to excel on the drums to any level they desire".</p>
-      <blockquote>
-        "I took lessons from Paul for nearly 10 years. Paul has spent years reworking his technique into the most highly efficient and relaxed way to play the drums. ... Paul goes above and beyond simply teaching you how to play, but how to correctly practice too, which is the key to success for all musicians."
-        <footer>Sam Schwartz, Google review</footer>
-      </blockquote>
-      <p><span class="needs">NEEDS CLIENT: who he studied with, the bands he plays in, and whether he wants "veteran-owned" mentioned (it is ticked on his Google profile).</span></p>
-    </div>
-  </div>
-  <div class="wrap gigs">
-    <img class="gig-photo" src="img/paul-charron-drumming-with-a-guitarist-at-a-gig-1300.webp"
-         srcset="img/paul-charron-drumming-with-a-guitarist-at-a-gig-800.webp 800w, img/paul-charron-drumming-with-a-guitarist-at-a-gig-1300.webp 1300w, img/paul-charron-drumming-with-a-guitarist-at-a-gig-1950.webp 1950w"
-         sizes="(max-width: 1140px) 96vw, 1092px" width="1950" height="975" loading="lazy"
-         alt="Paul Charron smiling behind the drums while a guitarist sings beside him at a night gig">
-    <div class="gigs-text">
-      <h3>Paul also plays out</h3>
-      <p>A bass player who works with him wrote this on Google:</p>
-      <blockquote>
-        "I'm a bass player that has been playing with Paul for the last year and a half..He's one of the most Musical and skilled drummers I have ever worked with(great singing voice also) he's very friendly and enjoys passing on his well of knowledge."
-        <footer>Steven Vincent, Google review</footer>
-      </blockquote>
-    </div>
-    <div class="clips">
-      <div class="clip">
-        <video controls playsinline preload="none" width="720" height="1280" poster="img/paul-charron-drumming-blue-stage-lights-smile-still.webp" aria-label="Paul drumming under blue stage lights, 14 seconds">
-          <source src="video/paul-charron-drumming-blue-stage-lights.mp4" type="video/mp4">
-          <track kind="captions" srclang="en" label="English" src="video/paul-charron-drumming-blue-stage-lights.en.vtt">
-        </video>
-      </div>
-      <div class="clip">
-        <video controls playsinline preload="none" width="720" height="1280" poster="img/paul-charron-drumming-night-gig-smile-still.webp" aria-label="Paul drumming at a night gig, 15 seconds">
-          <source src="video/paul-charron-drumming-night-gig.mp4" type="video/mp4">
-          <track kind="captions" srclang="en" label="English" src="video/paul-charron-drumming-night-gig.en.vtt">
-        </video>
+      <div class="peek" id="tools">
+        <img src="img/practice-pad-beside-the-yamaha-kit-900.webp" srcset="img/practice-pad-beside-the-yamaha-kit-480.webp 480w, img/practice-pad-beside-the-yamaha-kit-900.webp 900w"
+             sizes="(max-width: 640px) 200px, 348px" width="900" height="600" loading="lazy" style="object-position: 0% center"
+             alt="A practice pad on a stand beside the seafoam green Yamaha kit in Paul's studio">
+        <div>
+          <h3><a href="practice-tools.html">Free practice tools</a></h3>
+          <p>A beat maker, a metronome and a practice timer. They run in your browser.</p>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
-<section id="tools">
-  <div class="wrap">
-    <h2>Free practice tools</h2>
-    <p>Three tools to use at home between lessons. They run in your browser.</p>
-    <div class="tool-cards three">
-      <a class="tool-card" href="drum-beat-maker.html">
-        <h3>Drum beat maker</h3>
-        <svg class="tool-icon" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
-          <rect class="f-hoop step" x="4" y="10" width="11" height="11" rx="2.5"/>
-          <rect class="off" x="19" y="10" width="11" height="11" rx="2.5"/>
-          <rect class="f-hoop step c" x="34" y="10" width="11" height="11" rx="2.5"/>
-          <rect class="off" x="49" y="10" width="11" height="11" rx="2.5"/>
-          <rect class="off" x="4" y="26" width="11" height="11" rx="2.5"/>
-          <rect class="f-teal step b" x="19" y="26" width="11" height="11" rx="2.5"/>
-          <rect class="off" x="34" y="26" width="11" height="11" rx="2.5"/>
-          <rect class="f-teal step d" x="49" y="26" width="11" height="11" rx="2.5"/>
-          <rect class="f-brass step" x="4" y="42" width="11" height="11" rx="2.5"/>
-          <rect class="f-brass step b" x="19" y="42" width="11" height="11" rx="2.5"/>
-          <rect class="off" x="34" y="42" width="11" height="11" rx="2.5"/>
-          <rect class="f-brass step d" x="49" y="42" width="11" height="11" rx="2.5"/>
-        </svg>
-        <p>Six drum sounds, starting grooves, swing, and a link that saves your beat.</p>
-        <span>Open the beat maker</span>
-      </a>
-      <a class="tool-card" href="metronome.html">
-        <h3>Online metronome</h3>
-        <svg class="tool-icon" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
-          <path class="ln" d="M21 56 L27 9 h10 L43 56 Z"/>
-          <path class="ln" d="M15 56 h34"/>
-          <path class="ln" d="M25 40 h14"/>
-          <g class="arm">
-            <path class="ln s-hoop" d="M32 48 L45 13"/>
-            <circle class="f-brass" cx="40.5" cy="25" r="4.5"/>
-          </g>
-          <circle class="f-teal" cx="32" cy="48" r="2.5"/>
-        </svg>
-        <p>Tap tempo, 2 to 7 beats in a bar, and a setting that speeds up as you play.</p>
-        <span>Open the metronome</span>
-      </a>
-      <a class="tool-card" href="practice-timer.html">
-        <h3>Practice timer</h3>
-        <svg class="tool-icon" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
-          <path class="ln" d="M27 5 h10"/>
-          <path class="ln" d="M32 5 v9"/>
-          <path class="ln" d="M48 18 l4 -4"/>
-          <circle class="ln" cx="32" cy="36" r="21"/>
-          <path class="f-hoop" d="M32 36 V21 A15 15 0 0 1 47 36 Z"/>
-          <path class="ln" d="M32 36 L22 43"/>
-          <circle class="f-brass" cx="32" cy="36" r="3"/>
-        </svg>
-        <p>Splits a practice session into blocks and chimes when it is time to move on.</p>
-        <span>Open the practice timer</span>
-      </a>
-    </div>
-  </div>
-</section>
-
-<section class="faq" id="faq">
-  <div class="wrap">
-    <h2>Questions about drum lessons in Loxahatchee</h2>
-
-    <details>
-      <summary>Where are the drum lessons in Loxahatchee held?</summary>
-      <p>In Paul's home studio at 6449 143rd Dr N, Loxahatchee, FL 33470, in The Acreage.</p>
-    </details>
-
-    <details>
-      <summary>How much do drum lessons cost in Loxahatchee?</summary>
-      <p><span class="needs">NEEDS CLIENT: Paul's prices, or his choice to leave them off the site.</span></p>
-    </details>
-
-    <details>
-      <summary>Do I need my own drum kit to start lessons?</summary>
-      <p>Not for the lesson. The studio has two full kits and you play one of them. <span class="needs">NEEDS CLIENT: what Paul tells beginners about practicing at home without a kit.</span></p>
-    </details>
-
-    <details>
-      <summary>Are the drum lessons private or in a group?</summary>
-      <p>Private. It is always one student with Paul.</p>
-    </details>
-
-    <details>
-      <summary>Am I too old to start drum lessons?</summary>
-      <p>No. Paul's students have been as old as 82, and he takes complete beginners.</p>
-    </details>
-
-    <details>
-      <summary>What ages does Paul teach?</summary>
-      <p>From 2 to 82 so far. Paul has been teaching since 2008, beginner to advanced.</p>
-    </details>
-
-    <details>
-      <summary>When are drum lessons in Loxahatchee available?</summary>
-      <p>Monday to Friday from 9 AM to 8 PM, and Saturday from 9 AM to 1 PM. The studio is closed on Sunday. <span class="needs">NEEDS CLIENT: confirm these Google hours are his real teaching hours.</span></p>
-    </details>
-
-    <details>
-      <summary>Does Paul teach online drum lessons?</summary>
-      <p><span class="needs">NEEDS CLIENT: see the online lessons note above.</span></p>
-    </details>
-
-    <details>
-      <summary>Which towns do Paul's drum students come from?</summary>
-      <p>The studio is in Loxahatchee. Royal Palm Beach, Wellington, Palm Beach Gardens, West Palm Beach and Lake Worth are all within a drive, and the distances are listed below. <span class="needs">NEEDS CLIENT: the towns his students really drive in from.</span></p>
-    </details>
-  </div>
-</section>
-
-<section class="book" id="book">
+<section class="book band" id="book">
   <div class="wrap">
     <div>
       <h2>Book a drum lesson in Loxahatchee</h2>
-      <p>Tell Paul who the lesson is for and how to reach you, and he will call you back to set a time. Or call or <a href="sms:+15613501434?&body=Hi%20Paul%2C%20I%27d%20like%20to%20book%20a%20drum%20lesson.">text</a> him at <a href="tel:+15613501434">(561) 350-1434</a>. <span class="needs" style="color:#2a2200">NEEDS CLIENT: confirm Paul takes texts on this number.</span></p>
-      <p class="needs" style="color:#1d2422">DRAFT NOTE: once Paul's hours are in My Music Staff, this form is replaced by the pick-a-time form on <a href="book.html" style="color:#155a50">the booking placeholder page</a>.</p>
-      <p>Just have a question first? <a href="contact.html">Send Paul a message</a>.</p>
-      <p>Already a student? <a href="student-login.html">Sign in to the student portal</a>.</p>
-      <p class="needs" style="color:#1d2422">DRAFT NOTE: this is Paul's live My Music Staff sign-up form. Anything submitted here lands in his account as a lead, so do not test it with made-up people.</p>
+      <p>Tell Paul who the lesson is for and he will call you back to set a time.</p>
     </div>
-    <div class="book-form">
-      <script src="https://app.mymusicstaff.com/Widget/v4/Widget.ashx?settings=eyJTY2hvb2xJRCI6InNjaF9rdFpKaiIsIldlYnNpdGVJRCI6Indic190eWhKYiIsIldlYnNpdGVCbG9ja0lEIjoid2JiX3psV3MwSkcifQ=="></script>
+    <div>
+      <a class="btn" href="book.html">Book a lesson</a>
+      <p>Or call <a href="tel:+15613501434">(561) 350-1434</a>.</p>
     </div>
   </div>
 </section>
@@ -433,8 +241,11 @@
       </address>
       <p>Monday to Friday: 9 AM to 8 PM<br>Saturday: 9 AM to 1 PM<br>Sunday: closed</p>
       <ul class="footer-links">
-        <li><a href="#book">Book a drum lesson</a></li>
+        <li><a href="index.html">Drum lessons in Loxahatchee</a></li>
+        <li><a href="how-lessons-work.html">How lessons work</a></li>
         <li><a href="online-drum-lessons.html">Online drum lessons</a></li>
+        <li><a href="about.html">About Paul Charron</a></li>
+        <li><a href="book.html">Book a drum lesson</a></li>
         <li><a href="contact.html">Contact Paul</a></li>
         <li><a href="drum-beat-maker.html">Free drum beat maker</a></li>
         <li><a href="metronome.html">Free online metronome</a></li>
@@ -465,10 +276,10 @@
 <div class="mobile-bar">
   <a href="tel:+15613501434">Call</a>
   <a href="sms:+15613501434?&body=Hi%20Paul%2C%20I%27d%20like%20to%20book%20a%20drum%20lesson.">Text</a>
-  <a class="primary" href="#book">Book</a>
+  <a class="primary" href="book.html">Book</a>
 </div>
 
-<script src="site.js?v=5"></script>
+<script src="site.js?v=6"></script>
 
 </body>
 </html>

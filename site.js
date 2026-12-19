@@ -153,7 +153,7 @@ if (/[?&]motion=1/.test(location.search)) document.documentElement.classList.add
   } else { start(); }
 })();
 
-// Gig clips on the home page: one big play button on the still, normal controls once it plays, one clip at a time.
+// Gig clips on the About page: one big play button on the still, normal controls once it plays, one clip at a time.
 // Without JavaScript the browser's own controls are there from the start.
 (function () {
   var videos = Array.prototype.slice.call(document.querySelectorAll('.clip video'));
