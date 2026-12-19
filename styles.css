@@ -900,6 +900,7 @@ summary::before, summary::after { background: var(--hoop); }
     font-size: 0.8rem; font-weight: 600; line-height: 1.25; text-align: left; justify-self: stretch;
   }
   .hero-badges li::before { width: 18px; height: 18px; }
+  .hero-badges li:last-child { grid-column: 1 / -1; }  /* three cards: the last one takes the full row */
   .hero-su { border-color: rgba(233, 187, 79, 0.65); }
   .hero-su img { width: 22px; height: 22px; padding: 2px; }
   .hero-actions { margin-top: 18px; }
