@@ -153,33 +153,46 @@ if (/[?&]motion=1/.test(location.search)) document.documentElement.classList.add
   } else { start(); }
 })();
 
-// Gig clips on the About page: one big play button on the still, normal controls once it plays, one clip at a time.
-// Without JavaScript the browser's own controls are there from the start.
+// Gig clips on the About page: a tap on a thumbnail opens that clip large and plays it. Nothing loads before the tap.
+// Without JavaScript, or in a browser without <dialog>, the link opens the video file itself.
 (function () {
-  var videos = Array.prototype.slice.call(document.querySelectorAll('.clip video'));
-  videos.forEach(function (v) {
-    var b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'clip-play';
-    b.setAttribute('aria-label', 'Play video: ' + v.getAttribute('aria-label'));
-    b.innerHTML = '<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30"/><path d="M26 20.5v23L45 32z"/></svg>';
-    v.controls = false;
-    v.parentNode.appendChild(b);
-    b.addEventListener('click', function () {
-      b.hidden = true;
-      v.controls = true;
-      v.focus();
-      var p = v.play();
-      if (p && p.catch) p.catch(function () {});
+  var links = document.querySelectorAll('a.clip');
+  if (!links.length || !window.HTMLDialogElement) return;
+  var box, video;
+
+  function build() {
+    box = document.createElement('dialog');
+    box.className = 'clip-box';
+    box.tabIndex = -1;
+    box.innerHTML = '<button type="button" class="clip-close" aria-label="Close the video">' +
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>' +
+      '<video controls playsinline></video>';
+    document.body.appendChild(box);
+    video = box.querySelector('video');
+    box.querySelector('button').addEventListener('click', function () { box.close(); });
+    box.addEventListener('click', function (e) { if (e.target === box) box.close(); }); // a tap beside the video
+    box.addEventListener('close', function () { // the X, the Esc key or the end of the clip: stop the sound and the download
+      video.pause();
+      video.removeAttribute('src');
+      video.load();
     });
-    v.addEventListener('play', function () {
-      videos.forEach(function (o) { if (o !== v) o.pause(); });
+    video.addEventListener('ended', function () { // back to the thumbnails
+      if (!document.fullscreenElement && !video.webkitDisplayingFullscreen) box.close();
     });
-    v.addEventListener('ended', function () { // back to the still, ready to play again
-      if (document.fullscreenElement) return;
-      v.controls = false;
-      v.load();
-      b.hidden = false;
+  }
+
+  links.forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      if (e.ctrlKey || e.metaKey || e.shiftKey) return; // "open in a new tab" still works
+      e.preventDefault();
+      if (!box) build();
+      box.setAttribute('aria-label', a.querySelector('img').alt);
+      video.innerHTML = '<track kind="captions" srclang="en" label="English" src="' + a.dataset.captions + '">';
+      video.src = a.href;
+      box.showModal();
+      box.focus(); // the pop-up itself, or an iPhone draws a focus ring on the X
+      var p = video.play();
+      if (p && p.catch) p.catch(function () {}); // if a phone says no, the controls are there
     });
   });
 })();

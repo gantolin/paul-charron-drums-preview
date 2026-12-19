@@ -921,48 +921,64 @@ summary::before, summary::after { background: var(--hoop); }
 }
 
 /* ---------- About Paul: his photo, the gig photo and two clips (2026-12-18) ----------
-   Paul's own pictures, the ones Gene liked in his shared album. No captions, filters or effects on them. */
+   Paul's own pictures, the ones Gene liked in his shared album, with no filters or effects on them. The two video
+   thumbnails are the exception: his drum kits, cropped and darkened, with words (tools/make_clip_thumbnails.py). */
 .about-grid { display: grid; grid-template-columns: 0.86fr 1fr; grid-template-rows: auto 1fr; column-gap: 56px; }
 .about .about-grid > h2 { text-align: left; }
 .about-photo { grid-column: 1; grid-row: 1 / span 2; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 14px; }
 .about-text > :last-child { margin-bottom: 0; }
 
-.gigs { display: grid; grid-template-columns: 1fr minmax(0, 540px); gap: 48px 56px; align-items: center; margin-top: 72px; }
-.gig-photo { grid-column: 1 / -1; width: 100%; aspect-ratio: 2 / 1; object-fit: cover; border-radius: 14px; }
-.gigs h3 { font-size: 1.6rem; font-weight: 700; margin: 0 0 0.4em; }
-.gigs blockquote { margin: 22px 0 0; }
+.gigs { margin-top: 72px; }
+.gigs-text { display: grid; grid-template-columns: 0.72fr 1fr; grid-template-rows: auto 1fr; column-gap: 56px; }
+.gigs-text h2 { margin-top: 0; }
+.gigs-text p { margin: 0; }
+.gigs blockquote { grid-column: 2; grid-row: 1 / span 2; margin: 0; }
 
-.clips { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-.clip { position: relative; overflow: hidden; border-radius: 14px; background: #000; }
-.clip video { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; }
-/* the whole still is the button; the round mark sits in the corner so it does not cover Paul */
-.clip-play { position: absolute; inset: 0; display: grid; place-items: end start; width: 100%; padding: 14px; border: 0; background: none; cursor: pointer; }
-.clip-play[hidden] { display: none; }
-.clip-play svg { width: 58px; height: 58px; }
-.clip-play circle { fill: rgba(21, 22, 24, 0.72); stroke: #fff; stroke-width: 2.5; }
-.clip-play path { fill: #fff; }
-.clip-play:hover circle, .clip-play:focus-visible circle { fill: var(--teal); stroke: var(--teal); }
-.clip-play:hover path, .clip-play:focus-visible path { fill: var(--ink); }
-.clip-play:focus-visible { outline-offset: -4px; border-radius: 14px; }
+/* video thumbnails (Gene, 12/18: "almost like a YouTube thumbnail ... so they know what it is"); site.js opens the clip */
+.clips { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 36px; }
+.clip { position: relative; display: block; overflow: hidden; border-radius: 14px; background: #000; }
+.clip img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
+.clip-play { position: absolute; left: 16px; bottom: 16px; width: 60px; height: 60px; border-radius: 50%; background: var(--teal); box-shadow: 0 2px 14px rgba(0, 0, 0, 0.55); }
+.clip-play svg { display: block; width: 100%; height: 100%; fill: var(--ink); }
+.clip-time { position: absolute; right: 12px; bottom: 12px; padding: 4px 8px; border-radius: 6px; background: rgba(13, 14, 16, 0.86); color: #fff; font-size: 0.86rem; font-weight: 600; line-height: 1.2; }
+.clip:hover { box-shadow: 0 0 0 2px var(--teal); }
+.clip:hover .clip-play { background: #fff; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.clip-box { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0 12px 12px; border: 0; background: rgba(10, 11, 12, 0.95); overflow: hidden; }
+.clip-box[open] { display: grid; grid-template-rows: auto minmax(0, 1fr); justify-items: center; align-items: center; }
+.clip-box:focus { outline: none; } /* the pop-up is only a container; the X keeps its ring */
+.clip-box::backdrop { background: none; }
+.clip-close { justify-self: end; width: 48px; height: 48px; margin: 6px 0; padding: 12px; border: 0; border-radius: 50%; background: rgba(255, 255, 255, 0.14); cursor: pointer; }
+.clip-close:hover { background: var(--teal); }
+.clip-close svg { display: block; width: 24px; height: 24px; fill: none; stroke: #fff; stroke-width: 2.6; stroke-linecap: round; }
+.clip-close:hover svg { stroke: var(--ink); }
+.clip-box video { display: block; width: auto; height: min(100vh - 84px, (100vw - 24px) * 16 / 9); height: min(100dvh - 84px, (100vw - 24px) * 16 / 9); aspect-ratio: 9 / 16; border-radius: 12px; background: #000; }
+html:has(.clip-box[open]) { overflow: hidden; }
+@media (prefers-reduced-motion: no-preference) {
+  .clip-box[open] { animation: clip-in 0.2s cubic-bezier(0.23, 1, 0.32, 1); }
+  @keyframes clip-in { from { opacity: 0; } }
+}
 
 @media (max-width: 1000px) {
   .about-grid { column-gap: 36px; }
-  .gigs { grid-template-columns: 1fr minmax(0, 400px); gap: 36px; }
+  .gigs-text { column-gap: 36px; }
 }
 @media (max-width: 860px) {
   .about-grid { column-gap: 28px; }
   .about .about-grid > h2 { margin-bottom: 0.6em; }
-  .gigs { grid-template-columns: 1fr minmax(0, 340px); gap: 28px; margin-top: 44px; }
-  .gigs h3 { font-size: 1.35rem; }
-  .clip-play { padding: 10px; }
-  .clip-play svg { width: 50px; height: 50px; }
+  .gigs { margin-top: 44px; }
+  .gigs-text { column-gap: 28px; }
+  .clips { gap: 16px; margin-top: 26px; }
+  .clip-play { left: 12px; bottom: 12px; width: 50px; height: 50px; }
+  .clip-time { right: 10px; bottom: 10px; font-size: 0.8rem; }
 }
 @media (max-width: 640px) {
-  .about-grid, .gigs { grid-template-columns: 1fr; }
+  .about-grid, .gigs-text, .clips { grid-template-columns: 1fr; }
   .about-grid { grid-template-rows: none; row-gap: 18px; }
   .about .about-grid > h2 { margin-bottom: 0; }
   .about-photo { grid-row: auto; }
-  .gigs { gap: 26px; }
+  .gigs blockquote { grid-column: auto; grid-row: auto; margin-top: 22px; }
 }
 
 /* ---------- Short home page (Gene, 2026-12-18: "not a big fan of the home page being one long page") ----------
