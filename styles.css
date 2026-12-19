@@ -921,6 +921,28 @@ summary::before, summary::after { background: var(--hoop); }
   .hero-photo img { grid-column: 1 / -1; order: 3; margin-top: 20px; }
 }
 
+/* Phone first screen (Gene, 2026-12-19): the text sits at the bottom with more of the drums above it, and the review
+   starts below the screen. ::before is as tall as the space between the header and the phone bar; the empty 1fr row
+   above the headline takes whatever the text does not need. On short phones that row is simply zero. */
+@media (max-width: 640px) and (orientation: portrait) {
+  .hero { padding-top: 0; }
+  .hero .wrap { grid-template-rows: 1fr; }
+  .hero .wrap::before { content: ""; grid-column: 1; grid-row: 1 / span 5; pointer-events: none; height: calc(100vh - 121px); height: calc(100svh - 121px - env(safe-area-inset-bottom)); }
+  .hero h1, .hero p.lead { grid-column: 1 / -1; }
+  .hero h1 { grid-row: 2; padding-top: 24px; }
+  .hero p.lead { grid-row: 3; }
+  .hero-badges li:nth-child(1) { grid-area: 4 / 1; }
+  .hero-badges li:nth-child(2) { grid-area: 4 / 2; }
+  .hero-badges li:nth-child(3) { grid-area: 5 / 1 / 6 / -1; margin-bottom: 14px; }
+  .hero-review { grid-row: 6; margin-top: 16px; }
+  .hero-note { grid-row: 7; }
+  .hero-photo img { grid-row: 8; }
+}
+/* Tall enough for a gap above the headline: let the drums show brighter there. */
+@media (max-width: 640px) and (min-height: 640px) and (orientation: portrait) {
+  .hero { background-image: linear-gradient(rgba(21, 22, 24, 0.2), rgba(21, 22, 24, 0.68) 240px, var(--bg) 500px), url("img/hero-backdrop-drums-2400.webp"); }
+}
+
 /* ---------- About Paul: his photo, the gig photo and two clips (2026-12-18) ----------
    Paul's own pictures, the ones Gene liked in his shared album, with no filters or effects on them. The two video
    thumbnails are the exception: his drum kits, cropped and darkened, with words (tools/make_clip_thumbnails.py). */
