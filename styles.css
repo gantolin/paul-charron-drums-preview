@@ -1119,3 +1119,10 @@ html:has(.clip-box[open]) { overflow: hidden; }
   /* the beat maker's sliders were 4px too wide on the smallest phones */
   .bm-bar input[type="range"] { width: 130px; }
 }
+
+/* One long page (2026-12-22, Paul): the menu jumps to these sections. */
+main section[id] { scroll-margin-top: 76px; }
+.about .about-text { max-width: 760px; }
+.about .wrap > h2 { text-align: left; }
+.miles-board li > span { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 0 16px; padding: 11px 2px; }
+.login-section { padding-top: 0; }
