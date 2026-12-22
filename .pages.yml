@@ -1,0 +1,67 @@
+content:
+  - name: website
+    label: Website text
+    type: file
+    path: content/site.yml
+    format: yaml
+    operations:
+      create: false
+      delete: false
+    fields:
+      - name: hero_intro
+        label: Top of the page (under the big headline)
+        type: text
+        required: true
+        description: Two or three short sentences. Keep the words "drum lessons in Loxahatchee" at the start, that is what people type into Google.
+      - name: who_kids
+        label: Who the lessons are for - Kids and teens
+        type: text
+        required: true
+      - name: who_adults
+        label: Who the lessons are for - Adults
+        type: text
+        required: true
+      - name: who_experienced
+        label: Who the lessons are for - Experienced players
+        type: text
+        required: true
+      - name: lesson_length
+        label: Lesson length
+        type: string
+        description: For example "30 or 60 minutes". Leave empty and the site shows a yellow reminder.
+      - name: price
+        label: What it costs
+        type: string
+        description: For example "$40 for 30 minutes". Leave empty and the site shows a yellow reminder.
+      - name: about
+        label: About Paul
+        type: text
+        required: true
+        description: Leave an empty line between paragraphs.
+      - name: studio
+        label: The studio
+        type: text
+        required: true
+        description: Leave an empty line between paragraphs.
+      - name: book_intro
+        label: Line above the booking form
+        type: string
+        required: true
+      - name: faq
+        label: Questions and answers
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{index}. {question}"
+        fields:
+          - name: question
+            type: string
+            required: true
+          - name: answer
+            type: text
+            description: Leave an empty line between paragraphs.
+          - name: note_for_paul
+            label: Yellow reminder (delete it once answered)
+            type: string
+            description: While this has text, the site shows a yellow "NEEDS CLIENT" note. Empty it when the answer is done.
